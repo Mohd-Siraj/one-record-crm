@@ -1,0 +1,30 @@
+Company,Tier,Website,Contact Name,Email,Role,Owner,Consent,Opt Out,company_truth,contact_truth
+Coinbase,Platinum,https://www.coinbase.com,Sample Priya Nair,sample.priya.nair@coinbase.com,Partnerships Manager,Owner A,Yes,No,coinbase,sample-priya-nair
+LayerZero Labs,Gold,layerzero.network,Sample Marcus Oyelaran,sample.marcus.oyelaran@layerzerolabs.org,BD Lead,Owner A,Yes,,layerzero,sample-marcus-oyelaran
+Flow Foundation,Gold,https://flow.com/,Sample Elena Kovacs,sample.elena.kovacs@flow.com,Events Lead,Owner B,Yes,No,flow-foundation,sample-elena-kovacs
+Chainlink Labs,Platinum,https://chain.link/,Sample Daniel Brooks,sample.daniel.brooks@chainlinklabs.com,Head of Partnerships,Owner A,Yes,No,chainlink-labs,sample-daniel-brooks-chainlink
+Hedera,Silver,HEDERA.COM,Sample Aisha Rahman,sample.aisha.rahman@hedera.com,Marketing Manager,Owner C,,,hedera,sample-aisha-rahman
+Ledger SAS,Gold,www.ledger.com/,Sample Camille Laurent,sample.camille.laurent@ledger.com,Brand Partnerships,Owner B,Yes,No,ledger,sample-camille-laurent
+"Circle Internet Financial, LLC",Platinum,https://www.circle.com/en/,Sample Tom Whitfield,sample.tom.whitfield@circle.com,"Sr. Manager, Events",Owner A,Yes,No,circle,sample-tom-whitfield
+ENS,Silver,ens.domains,Sample Nora Lindqvist,sample.nora@ens.domains,Community,Owner C,Yes,,ens,sample-nora-lindqvist
+Uniswap Labs,Gold,https://uniswap.org,,,,Owner B,,,uniswap-labs,
+PayPal,Platinum,paypal.com,Sample Rahul Mehta,sample.rahul.mehta@paypal.com,Developer Marketing,Owner A,Yes,No,paypal,sample-rahul-mehta
+Paypal Inc.,Platinum,https://www.paypal.com/us/home,Sample R. Mehta,Sample.Rahul.Mehta@paypal.com,Dev Marketing,Owner C,No,Yes,paypal,sample-rahul-mehta
+The Graph,Silver,thegraph.com,Sample Lucia Ferreira,sample.lucia.ferreira@thegraph.com,Ecosystem Manager,Owner B,Yes,No,the-graph,sample-lucia-ferreira
+Chiliz,Gold,https://www.chiliz.com,Sample Matteo Ricci,sample.matteo.ricci@chiliz.com,Sponsorship Lead,Owner C,Yes,No,chiliz,sample-matteo-ricci
+Hyperlane,Silver,hyperlane.xyz,Sample Grace Kim,hello@hyperlane.xyz,Growth,Owner B,Yes,No,hyperlane,sample-grace-kim
+Artificial Superintelligence Alliance,Gold,https://superintelligence.io,Sample Victor Hale,sample.victor.hale@superintelligence.io,Program Manager,Owner A,Yes,,asi-alliance,sample-victor-hale
+ASI Alliance,Gold,superintelligence.io/,,info@superintelligence.io,,Owner C,,,asi-alliance,
+OpenSea,Silver,opensea.io,Sample Jade Thornton,sample.jade.thornton@opensea.io,Partnerships,Owner B,Yes,No,opensea,sample-jade-thornton
+Privy,Bronze,https://privy.io,Sample Leo Santos,sample.leo.santos@privy.io,DevRel,Owner C,Yes,No,privy,sample-leo-santos
+Zircuit,Bronze,zircuit.com,Sample Emma Clarke,sample.emma.clarke@zircuit.com,Marketing,Owner B,Yes,No,zircuit,sample-emma-clarke
+Dynamic,Bronze,dynamic.xyz,Sample Ryan Cooper,sample.ryan.cooper@dynamic.xyz,Account Executive,Owner A,No,No,dynamic,sample-ryan-cooper
+Gemini,Gold,https://www.gemini.com/,Sample Isabel Moreno,sample.isabel.moreno@gemini.com,Institutional Sales,Owner A,Yes,No,gemini,sample-isabel-moreno
+Lit Protocol,Bronze,litprotocol.com,,info@litprotocol.com,,Owner C,,,lit-protocol,
+Saga,Bronze,www.saga.xyz,Sample Kofi Mensah,sample.kofi.mensah@saga.xyz,Ecosystem,Owner B,Yes,,saga,sample-kofi-mensah
+Flare Network,Silver,https://flare.network,Sample Anton Berg,sample.anton.berg@flare.network,BD Manager,Owner C,Yes,No,flare,sample-anton-berg
+Hardhat,Community,hardhat.org,,,,Owner B,,,hardhat,
+Sui,Gold,sui.io,Sample Dina Abbas,sample.dina.abbas@sui.io,Events Manager,Owner A,Yes,No,sui,sample-dina-abbas
+Base,Gold,base.org,Sample Priya Nair,sample.priya.nair@coinbase.com,Partnerships,Owner B,Yes,,coinbase,sample-priya-nair
+katana,Bronze,katana.network,Sample Owen Blake,sample.owen.blake@gmail.com,Contributor,Owner C,Yes,No,katana,sample-owen-blake
+Fern,Community,buildwithfern.com,Sample Mei Tanaka,sample.mei.tanaka@buildwithfern.com,Founding GTM,Owner B,Yes,No,fern,sample-mei-tanaka

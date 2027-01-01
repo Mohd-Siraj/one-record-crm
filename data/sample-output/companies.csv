@@ -1,0 +1,36 @@
+﻿company_id,name,domain,owner,opted_out,also_known_as
+co_efc0d6da5788,A7 International,a7.biz,Owner B,no,
+co_cf5516319af3,Binance,binance.com,Owner A,no,BINANCE; Binance India
+co_8c4b162fb598,BINGOLD,bingold.to,Owner B,no,
+co_9c68af2db026,Bitcoin World,bitcoinworld.co.in,Owner B,no,
+co_fba2b9b79f02,Bitcoin.com,bitcoin.com,Owner B,no,
+co_174148c14e4f,Bitget Wallet,bitget.com,Owner C,no,Bitget
+co_7baae2f980d7,Blockmaze,blockmaze.com,Owner A,no,Block Maze
+co_fb170f4ef7d6,Bybit,bybit.com,Owner B,no,ByBit
+co_87881c229aa6,Cinépolis India,cinepolis.com,Owner C,no,Cinepolis
+co_ad3184b81e1f,Coin Edition,coinedition.com,Owner B,no,
+co_50d05428bd09,Coin Gabbar,coingabbar.com,Owner B,no,
+co_5ce823f7534e,Coin Switch,coinswitch.co,Owner B,no,CoinSwitch; CoinSwitch Pvt. Ltd.; CoinSwitch and Lemonn; Coinswich
+co_9fc3bfdf9a22,CoinDCX,coindcx.com,Owner A,no,Coin DCX; Neblio Technologies Pvt Ltd
+co_fb94a87a12a7,Coinpedia,coinpedia.org,Owner B,no,
+co_28f38576f6ae,Consensys (MetaMask),metamask.io,Owner C,no,MetaMask
+co_b9c29bd7217a,Freelance,,,no,
+co_656828c1b66d,Fuel,fuel.network,Owner A,no,FUEL; Fuel Network
+co_e9a8846bf0c9,IBDIC (Indian Banks' Digital Infrastructure Company),,Owner C,no,
+co_5a16705b923a,International Financial Services Centres Authority (IFSCA),,Owner C,no,
+co_31d3b5b7e96e,Liminal,liminalcustody.com,Owner A,no,Liminal Custody
+co_545b1b389984,Limocoin,liyeplimal.net,Owner B,no,
+co_e77508a9fe34,Mastercard,,Owner C,no,
+co_b690be5ed9a6,Mochatrade,mochatrade.com,Owner B,no,Mocha Trade
+co_d0badeb8e463,Mudrex,mudrex.com,Owner A,no,Mudrex Inc; Mudrex Inc.; Mudrex and Saber Money
+co_936acf166f83,National Payments Corporation of India (NPCI),npci.org.in,Owner C,no,NPCI
+co_b1377e7cb04c,Pi42,pi42.com,Owner A,no,Pi 42
+co_2388a5ecb602,Polygon,polygon.com,,no,
+co_cb7bb7a2b93c,Polygon,polygon.technology,Owner C,no,Polygon Labs
+co_356a2cb1a2a1,PwC,pwc.in,Owner A,no,PricewaterhouseCoopers
+co_2ff33691ceb3,rns.id,rns.id,Owner A,no,
+co_388fe5bdec5a,SEBI,sebi.gov.in,Owner C,no,Securities and Exchange Board of India
+co_6339987c0360,Starkware,starkware.co,Owner C,no,StarkWare Industries
+co_ace18bc04e4f,Tangem,tangem.com,Owner B,no,
+co_2caa7fd68518,Verem,veremrwa.com,Owner B,no,
+co_7c4601d43afb,WazirX,wazirx.com,Owner A,no,Wazir X

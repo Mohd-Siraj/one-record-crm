@@ -1,0 +1,48 @@
+﻿contact_id,name,email,role,company_id,company,owner,consent,opted_out,on_hold,can_email
+ct_86d66d370eeb,Adithya Dinesh,,Ecosystem & Growth,co_6339987c0360,Starkware,Owner C,unknown,no,no,no
+ct_f189c5e0e91f,Aishwary Gupta,,Global Head of Business,co_cb7bb7a2b93c,Polygon,Owner C,unknown,no,no,no
+ct_d0781b3f9144,Alvin Kan,,Chief Operating Officer,co_174148c14e4f,Bitget Wallet,Owner C,unknown,no,no,no
+ct_b1f05c754d27,Amarjeet Singh,,Former Whole Time Member,co_388fe5bdec5a,SEBI,Owner C,unknown,no,no,no
+ct_9427ab0ce6e4,Ashish Singhal,,Chief Executive Officer,co_e9a8846bf0c9,IBDIC (Indian Banks' Digital Infrastructure Company),Owner C,unknown,no,no,no
+ct_dc101b049e21,Ashish Singhal,,Co-Founder & CEO,co_5ce823f7534e,Coin Switch,Owner C,unknown,no,no,no
+ct_c48e54b5f32d,Dr. Dipesh Shah,,Executive Director,co_5a16705b923a,International Financial Services Centres Authority (IFSCA),Owner C,unknown,no,no,no
+ct_5b57b6f24f23,Edul Patel,,Co-founder & CEO,co_d0badeb8e463,Mudrex,Owner C,unknown,no,no,no
+ct_e846b5c671a6,Francesco Andreoli,,Director of Developer Relations,co_28f38576f6ae,Consensys (MetaMask),Owner C,unknown,no,no,no
+ct_d7463a1b7f14,Maninder Cheema,,Executive Director,co_388fe5bdec5a,SEBI,Owner C,unknown,no,no,no
+ct_83c02bd86629,Mayank Shroff,,Head - Film Programming and Distribution,co_87881c229aa6,Cinépolis India,Owner C,unknown,no,no,no
+ct_fefedad1de2e,Mridul Gupta,,Founding Partner,co_9fc3bfdf9a22,CoinDCX,Owner C,unknown,no,no,no
+ct_f16bc1be8e7a,Nick Dodson,,Co-Founder & CEO,co_656828c1b66d,Fuel,Owner C,unknown,no,no,no
+ct_85bbb7374e17,Rajagopal Menon,,Vice President,co_7c4601d43afb,WazirX,Owner A,unknown,no,no,no
+ct_23a1a86f758d,Ramesh Krishnamoorthy,,Chief - Risk Management,co_936acf166f83,National Payments Corporation of India (NPCI),Owner C,unknown,no,no,no
+ct_087b83d85340,Rohit Jain,,Chief Strategy & Investment Officer,co_9fc3bfdf9a22,CoinDCX,Owner C,unknown,no,no,no
+ct_58efd2036a4b,S. Khan,sample.skhan@wazirx.com,Analyst,co_7c4601d43afb,WazirX,,yes,no,no,yes
+ct_6ac6df7e4b2c,Sample Arjun Pillai,sample.arjun@npci.org.in,Manager,co_936acf166f83,National Payments Corporation of India (NPCI),,yes,no,no,yes
+ct_937985f83f4a,Sample Asha Rao,sample.asha@binance.com,Partnerships Lead,co_cf5516319af3,Binance,Owner A,no,yes,no,no
+ct_087d972db8ef,Sample Dev Malhotra,sample.dev@gmail.com,Founder,co_7baae2f980d7,Blockmaze,Owner A,yes,no,no,yes
+ct_1dfd8d5aa83f,Sample Farah Khan,,Events,co_7c4601d43afb,WazirX,Owner A,yes,no,no,no
+ct_8e71867530a2,Sample Gita Lal,sample.gita@bitget.com,BD,co_174148c14e4f,Bitget Wallet,,yes,no,no,yes
+ct_6f3b73493f4c,Sample Hana Sato,sample.hana@metamask.io,Designer,co_28f38576f6ae,Consensys (MetaMask),,yes,no,no,yes
+ct_70a8ce2e588e,Sample Ishaan Roy,sample.ishaan@mochatrade.com,CEO,co_b690be5ed9a6,Mochatrade,Owner B,unknown,no,no,no
+ct_c5adfa7d8798,Sample Jonas Berg,sample.jonas@fuel.network,Ecosystem,co_656828c1b66d,Fuel,Owner A,yes,no,no,yes
+ct_0469be513a82,Sample Kabir Sethi,sample.kabir@coindcx.com,Marketing Head,co_9fc3bfdf9a22,CoinDCX,Owner A,yes,no,no,yes
+ct_b5dac39e07e2,Sample Leela Menon,sample.leela@sebi.gov.in,Officer,co_388fe5bdec5a,SEBI,,unknown,no,no,no
+ct_2330922b476a,Sample Lin Wei,sample.lin@bybit.com,Regional Lead,co_fb170f4ef7d6,Bybit,Owner B,yes,no,no,yes
+ct_1a0ef5dd1a8b,Sample Maya Paul,sample.maya@cinepolis.com,Events,co_87881c229aa6,Cinépolis India,,yes,no,no,yes
+ct_20f2efd38bee,Sample Meera Iyer,sample.meera@coinswitch.co,Brand Manager,co_5ce823f7534e,Coin Switch,Owner B,no,yes,no,no
+ct_3e09efd7db50,Sample Neel Kapoor,sample.neel@starkware.co,Engineer,co_6339987c0360,Starkware,,yes,no,no,yes
+ct_08900ce00b84,Sample Nikhil Bose,partnerships@mudrex.com,Partnerships,co_d0badeb8e463,Mudrex,Owner A,yes,no,no,yes
+ct_77af224d2417,Sample Olga Petrova,sample.olga@tangem.com,BD Manager,co_ace18bc04e4f,Tangem,Owner B,no,no,no,no
+ct_83fe41b1a603,Sample Omar Aziz,sample.omar@pwc.com,Consultant,co_356a2cb1a2a1,PwC,,yes,no,no,yes
+ct_69a6cc31327d,Sample Priya Shah,partnerships@mudrex.com,,co_d0badeb8e463,Mudrex,,yes,no,no,yes
+ct_69d75062d8fc,Sample Ravi Verma,sample.ravi@coinpedia.org,Reporter,co_fb94a87a12a7,Coinpedia,,yes,no,no,yes
+ct_d4433f9aa9f6,Sample Ravi Verma,sample.ravi.verma@gmail.com,Writer,co_b9c29bd7217a,Freelance,,yes,no,no,yes
+ct_21a00ba294d7,Sample Ritu Jain,sample.ritu@pwc.in,Partner,co_356a2cb1a2a1,PwC,Owner A,yes,no,no,yes
+ct_cbc36557fb13,Sample Rohan Das,sample.rohan@pi42.com,Growth,co_b1377e7cb04c,Pi42,Owner A,no,no,no,no
+ct_45ddb2dc4038,Sample Tara Nair,sample.tara@liminalcustody.com,Marketing,co_31d3b5b7e96e,Liminal,Owner A,yes,no,no,yes
+ct_79f892dde587,Sample Victor Hale,sample.victor@polygon.com,Editor,co_2388a5ecb602,Polygon,,yes,no,no,yes
+ct_c7d5e9cf95e8,Sample Zoya Ali,sample.zoya@polygon.technology,Engineer,co_cb7bb7a2b93c,Polygon,,yes,no,no,yes
+ct_71874987476f,SB Seker,,Head of APAC,co_cf5516319af3,Binance,Owner A,unknown,no,no,no
+ct_1288d97c9ffa,Sean Ballard,,Head of Derivatives and Institutional Business,co_fb170f4ef7d6,Bybit,Owner C,unknown,no,no,no
+ct_0de916f34216,Vimal Sagar Tiwari,,Co-founder,co_5ce823f7534e,Coin Switch,Owner C,unknown,no,no,no
+ct_39676675a9d2,Vinod Tanwani,,Principal Commissioner of Income Tax,,,Owner C,unknown,no,no,no
+ct_ac33f8b308be,Vishal Gupta,,Head of Digital Assets,co_e77508a9fe34,Mastercard,Owner C,unknown,no,no,no
