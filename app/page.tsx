@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getDb } from "../lib/db.ts";
+import { getDb } from "./db.ts";
 import { listImports, listOpenSheets } from "../lib/store.ts";
 import { importSamples, removeOpenSheet, undo } from "./actions.ts";
 import { Upload } from "./upload.tsx";

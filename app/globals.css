@@ -12,6 +12,7 @@ header { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 2.5rem
 .steps [aria-current] b { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .steps [aria-current] small { font-weight: 400; }
 a { color: var(--accent); }
+.demo { margin: 0; padding: .5rem 1rem; border-bottom: 1px solid var(--line); background: var(--fill); color: var(--soft); font-size: .875rem; }
 main { max-width: 66rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
 h1 { font-size: 1.75rem; margin: 0 0 .5rem; }
 h2 { font-size: 1.2rem; margin: 2rem 0 .75rem; }

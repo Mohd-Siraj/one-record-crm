@@ -2,10 +2,10 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { redirect } from "next/navigation";
-import { getDb } from "../lib/db.ts";
 import type { Kind } from "../lib/match.ts";
 import { SAMPLE_SHEETS } from "../lib/samples.ts";
 import { FIELDS, type Mapping } from "../lib/sheet.ts";
+import { getDb } from "./db.ts";
 import { approve, clearDecision, decide, discardDraft, openSheets, removeSheet, undoLatest, type Upload } from "../lib/store.ts";
 
 /** Runs a change, then goes to the next page, or back with a readable message. */
@@ -34,15 +34,15 @@ export async function importSheets(uploads: Upload[]): Promise<void> {
       for (const f of FIELDS) if (typeof u.mapping?.[f] === "string" && u.mapping[f]) mapping[f] = u.mapping[f];
       return { name: String(u.name).replace(/[/:]/g, "-").slice(0, 80), csv: String(u.csv), mapping };
     });
-    await openSheets(await getDb(), checked);
+    await openSheets(await getDb(true), checked);
   });
 }
 export async function importSamples(): Promise<void> {
   await run("/", "/review", async () =>
-    openSheets(await getDb(), SAMPLE_SHEETS.map((name) => ({ name, csv: readFileSync(path.join(process.cwd(), "data/samples", `${name}.csv`), "utf8") }))));
+    openSheets(await getDb(true), SAMPLE_SHEETS.map((name) => ({ name, csv: readFileSync(path.join(process.cwd(), "data/samples", `${name}.csv`), "utf8") }))));
 }
 export async function removeOpenSheet(f: FormData): Promise<void> {
-  await run("/", "/", async () => removeSheet(await getDb(), text(f, "name")));
+  await run("/", "/", async () => removeSheet(await getDb(true), text(f, "name")));
 }
 export async function answer(f: FormData): Promise<void> {
   // The answered question leaves the list, so the same position now holds the next one.
@@ -50,19 +50,19 @@ export async function answer(f: FormData): Promise<void> {
   await run("/review", at ? `/review?at=${at}` : "/review", async () => {
     const verdict = text(f, "verdict");
     if (verdict !== "same" && verdict !== "different") throw new Error("Unknown answer");
-    await decide(await getDb(), { kind: kindOf(f), a: text(f, "a"), b: text(f, "b"), verdict }, "Reviewer");
+    await decide(await getDb(true), { kind: kindOf(f), a: text(f, "a"), b: text(f, "b"), verdict }, "Reviewer");
   });
 }
 export async function clearAnswer(f: FormData): Promise<void> {
-  await run("/review", "/review", async () => clearDecision(await getDb(), kindOf(f), text(f, "a"), text(f, "b")));
+  await run("/review", "/review", async () => clearDecision(await getDb(true), kindOf(f), text(f, "a"), text(f, "b")));
 }
 export async function approveImport(f: FormData): Promise<void> {
   await run("/review", "/records?saved=1", async () =>
-    approve(await getDb(), text(f, "by"), { id: text(f, "id"), version: text(f, "version"), openQuestions: Number(text(f, "open")), decisions: Number(text(f, "decisions")) }));
+    approve(await getDb(true), text(f, "by"), { id: text(f, "id"), version: text(f, "version"), openQuestions: Number(text(f, "open")), decisions: Number(text(f, "decisions")) }));
 }
 export async function discard(): Promise<void> {
-  await run("/review", "/", async () => discardDraft(await getDb()));
+  await run("/review", "/", async () => discardDraft(await getDb(true)));
 }
 export async function undo(): Promise<void> {
-  await run("/", "/review", async () => undoLatest(await getDb()));
+  await run("/", "/review", async () => undoLatest(await getDb(true)));
 }

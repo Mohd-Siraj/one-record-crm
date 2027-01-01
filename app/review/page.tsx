@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { getDb } from "../../lib/db.ts";
+import { getDb } from "../db.ts";
 import { explain } from "../../lib/explain.ts";
 import { rowLabel } from "../../lib/export.ts";
 import type { Kind, Review } from "../../lib/match.ts";

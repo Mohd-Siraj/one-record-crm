@@ -4,6 +4,8 @@
 
 **Why this track:** prospecting, outreach and pipeline all need to agree on who "CoinSwitch" is. If this layer is wrong, every tool built on it is wrong too.
 
+**Try it:** https://one-record-crm.vercel.app. This is a demo: each visitor gets a private workspace that may clear after a few quiet minutes. To keep data, run it on your own computer.
+
 ## Run it
 
 Needs Node 22.18 or newer. There is no database to install and no API key. It costs nothing to run.
@@ -63,7 +65,7 @@ The answer key caught a real bug: a speaker's "Polygon" was merged with Polygon 
 - **Parent companies and brands** are one question per pair. There is no parent/child link.
 - **One company per person.** "Mudrex and Saber Money" is saved under one company.
 - **Conflicting owners:** the first owner found is used, and the report says so.
-- **No login.** It listens only on your own computer. Review answers are stored as "Reviewer", and only the approval records a name.
+- **No login, and the hosted demo does not keep data.** Each visitor's database lives in the server's memory, so it can clear at any time and busy periods make that likelier. A real rollout needs a login and a hosted Postgres. Run locally, the app listens only on your own computer. Review answers are stored as "Reviewer", and only the approval records a name.
 - **Headings must be in the first row.** A title row above them has to be deleted first.
 - **No old Excel files (.xls) or password-protected ones.**
 - **Up to 2,000 rows in total.** Every row is compared with every other, which takes about 2 seconds at that size.

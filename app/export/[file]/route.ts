@@ -1,4 +1,4 @@
-import { getDb } from "../../../lib/db.ts";
+import { getDb } from "../../db.ts";
 import { companiesCsv, contactsCsv, reportMarkdown } from "../../../lib/export.ts";
 import { listCompanies, listContacts, loadWorkspace } from "../../../lib/store.ts";
 
