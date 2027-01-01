@@ -4,6 +4,8 @@
 
 **Why this track:** prospecting, outreach and pipeline all need to agree on who "CoinSwitch" is. If this layer is wrong, every tool built on it is wrong too.
 
+**Try it:** https://one-record-crm.vercel.app. Each visitor gets a private workspace that is cleared after about a week. Please do not upload real contacts.
+
 ## Run it
 
 Needs Node 22.18 or newer. There is no database to install and no API key. It costs nothing to run.
@@ -21,6 +23,8 @@ Open http://localhost:3000 and choose **Try with example sheets**, or upload the
 | `npm run evaluate` | Scores the sample sheets against the answer key |
 | `npm run evaluate:holdout` | Scores a separate set the rules were not written for |
 | `npm run sample-output` | Recreates `data/sample-output` |
+
+**Hosting:** set `DATABASE_URL` to any Postgres. The app then gives each visitor their own schema in it. To run the storage tests against a real Postgres, set `TEST_DATABASE_URL` to an empty one.
 
 ## How it works
 
@@ -63,7 +67,7 @@ The answer key caught a real bug: a speaker's "Polygon" was merged with Polygon 
 - **Parent companies and brands** are one question per pair. There is no parent/child link.
 - **One company per person.** "Mudrex and Saber Money" is saved under one company.
 - **Conflicting owners:** the first owner found is used, and the report says so.
-- **No login, and not ready for hosting.** It works on one computer and listens only there. On Vercel, data is lost between requests because each server keeps its own copy. Hosting needs a login and a shared Postgres. Review answers are stored as "Reviewer", and only the approval records a name.
+- **No login.** The hosted demo keeps visitors apart with a random cookie, so a team cannot share a workspace there, and clearing cookies loses it. Run locally, the app listens only on your own computer. Review answers are stored as "Reviewer", and only the approval records a name.
 - **Headings must be in the first row.** A title row above them has to be deleted first.
 - **No old Excel files (.xls) or password-protected ones.**
 - **Up to 2,000 rows in total.** Every row is compared with every other, which takes about 2 seconds at that size.
@@ -73,7 +77,7 @@ The answer key caught a real bug: a speaker's "Polygon" was merged with Polygon 
 ## Choices
 
 - **Plain rules, not AI, decide matches.** They are free, repeatable, and can explain each merge in a sentence.
-- **PGlite** is Postgres running inside Node, so setup is one command and the SQL can move to a hosted Postgres.
+- **PGlite** is Postgres running inside Node, so setup is one command. The hosted demo runs the same SQL on Neon. An earlier version kept the demo in server memory. It passed locally and failed on Vercel, where each request can reach a different server.
 - **Clean records are rebuilt from the original rows** at every approval. That is what makes undo and tracing simple.
 - **Unreadable opt-outs count as opt-outs.** Not emailing someone by mistake is the cheaper error.
 - **Left out:** login, live CRM sync, and sending anything.
@@ -97,7 +101,7 @@ I built this with Claude Code. It wrote nearly all of the code, tests and sample
 
 ## With one more week
 
-1. Login and roles, then hosted Postgres.
+1. Login and roles, so a team shares one workspace.
 2. Ask about abbreviations and spacing variants, tested on a new holdout set.
 3. Parent/brand links and people with several companies.
 4. AI suggestions on open questions, shown as advice only.
@@ -108,4 +112,4 @@ Company and speaker names come from public pages: [IBW](https://www.indiablockch
 
 ## Code map
 
-`lib/normalize.ts` cleans values, `lib/excel.ts` turns Excel tabs into CSV, `lib/sheet.ts` reads CSVs, `lib/match.ts` holds the matching rules, `lib/explain.ts` words the questions, `lib/store.ts` saves, approves and undoes, `lib/schema.sql` is the data model, and `app/` has the screens.
+`lib/normalize.ts` cleans values, `lib/excel.ts` turns Excel tabs into CSV, `lib/sheet.ts` reads CSVs, `lib/match.ts` holds the matching rules, `lib/explain.ts` words the questions, `lib/store.ts` saves, approves and undoes, `lib/schema.sql` is the data model, `lib/postgres.ts` connects to a hosted Postgres, and `app/` has the screens.
