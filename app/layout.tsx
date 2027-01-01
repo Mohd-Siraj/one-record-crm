@@ -9,7 +9,7 @@ export default function Layout({ children }: { children: ReactNode }) {
   return (
     <html lang="en"><body>
       <header><strong>One Record</strong><Steps /></header>
-      {HOSTED && <p className="demo">Demo: only you can see your sheets here. They are temporary and may clear after a few quiet minutes, so please don’t upload real contacts.</p>}
+      {HOSTED && <p className="demo">Demo: only you can see your sheets here. They are cleared after about a week, so please don’t upload real contacts.</p>}
       <main>{children}</main>
     </body></html>
   );

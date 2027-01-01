@@ -1,16 +1,24 @@
-import type { PGlite } from "@electric-sql/pglite";
+import { randomUUID } from "node:crypto";
 import { afterAll, beforeAll, beforeEach, expect, it } from "vitest";
-import { openDb } from "../lib/db.ts";
+import { openDb, type Db } from "../lib/db.ts";
 import { companiesCsv, contactsCsv, reportMarkdown } from "../lib/export.ts";
+import { openWorkspace } from "../lib/postgres.ts";
 import { approve, decide, discardDraft, draftVersion, listCompanies, listContacts, listOpenSheets, loadWorkspace, openSheets, removeSheet, undoLatest, type Upload } from "../lib/store.ts";
 
 const H = "Company,Website,Contact,Email,Owner,Consent,Opt out";
 const sheet = (name: string, ...lines: string[]): Upload => ({ name, csv: [H, ...lines].join("\n") });
-let db: PGlite;
+const url = process.env.TEST_DATABASE_URL; // optional: run the same tests on a real Postgres
+let db: Db;
+let close = async () => {};
 // Starting Postgres is slow, so the tests share one and empty it each time.
-beforeAll(async () => { db = await openDb(); }, 60_000);
+beforeAll(async () => {
+  if (url) { db = await openWorkspace(url, randomUUID()); return; }
+  const lite = await openDb();
+  db = lite;
+  close = () => lite.close();
+}, 60_000);
 beforeEach(async () => { await db.exec("truncate imports, companies, contacts restart identity cascade"); });
-afterAll(() => db?.close());
+afterAll(() => close());
 
 async function ok(id: string) {
   const w = await loadWorkspace(db, true);
@@ -126,4 +134,14 @@ it("refuses to save if a sheet was added after the page was shown", async () => 
   const version = await draftVersion(db);
   await openSheets(db, [sheet("b", "Zeta,zeta.com,,,,,")]);
   await expect(approve(db, "Tester", { id, version, openQuestions: 0, decisions: 0 })).rejects.toThrow(/added or removed/);
+});
+
+it.runIf(url)("keeps workspaces apart on a hosted Postgres, and makes changes one at a time", async () => {
+  const other = await openWorkspace(url!, randomUUID());
+  await openSheets(db, [sheet("a", "Acme,acme.com,,,,,")]);
+  expect(await listOpenSheets(other)).toEqual([]);
+  await Promise.all([openSheets(other, [sheet("x", "Zeta,zeta.com,,,,,")]), openSheets(other, [sheet("y", "Yara,yara.com,,,,,")])]);
+  expect((await listOpenSheets(other)).map((s) => s.name).sort()).toEqual(["x", "y"]);
+  expect(await names()).toEqual(["a"]);
+  await expect(openWorkspace(url!, "x; drop schema public")).rejects.toThrow(/Unknown/);
 });

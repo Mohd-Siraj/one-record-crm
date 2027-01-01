@@ -1,9 +1,8 @@
 import { randomUUID } from "node:crypto";
-import type { PGlite, Transaction } from "@electric-sql/pglite";
+import type { Db, Tx } from "./db.ts";
 import { buildPlan, type Decision, type Kind, type Plan } from "./match.ts";
 import { parseSheet, type Issue, type Mapping, type SourceRecord } from "./sheet.ts";
 
-type Db = PGlite | Transaction;
 export interface Upload { name: string; csv: string; mapping?: Mapping }
 export interface Workspace { records: SourceRecord[]; decisions: Decision[]; plan: Plan; issues: Issue[]; skipped: number }
 export interface OpenSheet { name: string; rows: number }
@@ -14,21 +13,21 @@ export interface ContactRow { id: string; name: string; email: string | null; ro
 export const MAX_ROWS = 2000;
 const newId = (prefix: string) => `${prefix}_${randomUUID().replaceAll("-", "").slice(0, 12)}`;
 
-export async function draftId(db: Db): Promise<string | null> {
+export async function draftId(db: Tx): Promise<string | null> {
   return (await db.query<{ id: string }>("select id from imports where status = 'draft'")).rows[0]?.id ?? null;
 }
 
 /** Identifies exactly what is open, so a save can be refused if a sheet was added or removed since the page loaded. */
-export async function draftVersion(db: Db): Promise<string> {
+export async function draftVersion(db: Tx): Promise<string> {
   return (await db.query<{ v: string }>("select coalesce(md5(string_agg(record_id || record::text, '|' order by position)), '') v from source_rows where import_id = (select id from imports where status = 'draft')")).rows[0]!.v;
 }
-export async function listOpenSheets(db: Db): Promise<OpenSheet[]> {
+export async function listOpenSheets(db: Tx): Promise<OpenSheet[]> {
   return (await db.query<OpenSheet>("select record->>'sheet' name, count(*)::int \"rows\" from source_rows where import_id = (select id from imports where status = 'draft') group by 1 order by min(position)")).rows;
 }
 const contents = (records: SourceRecord[]) => JSON.stringify(records.map((r) => Object.entries(r.raw).sort(([a], [b]) => (a < b ? -1 : 1))));
 
 /** Adds sheets to the open import, or starts one. Answers already given are kept. */
-export async function openSheets(db: PGlite, uploads: Upload[]): Promise<string> {
+export async function openSheets(db: Db, uploads: Upload[]): Promise<string> {
   if (!uploads.length) throw new Error("Choose at least one sheet");
   return db.transaction(async (tx) => {
     const open = await draftId(tx);
@@ -65,7 +64,7 @@ export async function openSheets(db: PGlite, uploads: Upload[]): Promise<string>
 }
 
 /** Takes one sheet out of the open import, with the answers about its rows. Other sheets stay. */
-export async function removeSheet(db: PGlite, name: string): Promise<void> {
+export async function removeSheet(db: Db, name: string): Promise<void> {
   await db.transaction(async (tx) => {
     const id = await draftId(tx);
     if (!id) throw new Error("There are no open sheets");
@@ -83,7 +82,7 @@ export async function removeSheet(db: PGlite, name: string): Promise<void> {
 }
 
 /** Everything is matched together: rows already approved plus, if asked, the open import. */
-export async function loadWorkspace(db: Db, includeDraft: boolean): Promise<Workspace> {
+export async function loadWorkspace(db: Tx, includeDraft: boolean): Promise<Workspace> {
   const statuses = includeDraft ? ["approved", "draft"] : ["approved"];
   const rows = await db.query<{ record: SourceRecord }>("select s.record from source_rows s join imports i on i.id = s.import_id where i.status = any($1) order by i.seq, s.position", [statuses]);
   const made = await db.query<Decision>("select kind, record_a a, record_b b, verdict from match_decisions d join imports i on i.id = d.import_id where i.status = any($1) order by decided_at", [statuses]);
@@ -93,7 +92,7 @@ export async function loadWorkspace(db: Db, includeDraft: boolean): Promise<Work
   return { records, decisions: made.rows, plan, issues: [...notes.rows.flatMap((n) => n.issues), ...plan.issues], skipped: notes.rows.reduce((n, r) => n + r.skipped, 0) };
 }
 
-export async function decide(db: PGlite, d: Decision, by: string): Promise<void> {
+export async function decide(db: Db, d: Decision, by: string): Promise<void> {
   const id = await draftId(db);
   if (!id) throw new Error("There is no open import");
   // Store each pair one way round, so a second answer replaces the first.
@@ -104,7 +103,7 @@ export async function decide(db: PGlite, d: Decision, by: string): Promise<void>
     [id, d.kind, a, b, d.verdict, by],
   );
 }
-export async function clearDecision(db: PGlite, kind: Kind, a: string, b: string): Promise<void> {
+export async function clearDecision(db: Db, kind: Kind, a: string, b: string): Promise<void> {
   const [x, y] = [a, b].sort();
   await db.query("delete from match_decisions where kind = $1 and record_a = $2 and record_b = $3 and import_id = $4", [kind, x, y, await draftId(db)]);
 }
@@ -127,7 +126,7 @@ function assignIds(groups: string[][], home: Map<string, string | null>, prefix:
 }
 
 /** Rewrites the clean records from the approved rows. Runs only inside approve and undo. */
-async function rebuild(tx: Transaction): Promise<void> {
+async function rebuild(tx: Tx): Promise<void> {
   const { plan } = await loadWorkspace(tx, false);
   const homes = (await tx.query<{ record_id: string; home_company_id: string | null; home_contact_id: string | null }>("select record_id, home_company_id, home_contact_id from source_rows")).rows;
   await tx.exec("update companies set active = false, merged_into = null; update contacts set active = false, merged_into = null; update source_rows set company_id = null, contact_id = null; delete from company_aliases;");
@@ -160,7 +159,7 @@ async function rebuild(tx: Transaction): Promise<void> {
 }
 
 /** The only way clean records get written: a named person approving what they were shown. */
-export async function approve(db: PGlite, by: string, seen: { id: string; version: string; openQuestions: number; decisions: number }): Promise<void> {
+export async function approve(db: Db, by: string, seen: { id: string; version: string; openQuestions: number; decisions: number }): Promise<void> {
   if (!by.trim()) throw new Error("Enter your name to approve");
   await db.transaction(async (tx) => {
     if ((await draftId(tx)) !== seen.id) throw new Error("This import is no longer open");
@@ -173,7 +172,7 @@ export async function approve(db: PGlite, by: string, seen: { id: string; versio
 }
 
 /** Reopens the latest approved import. Records go back to how they were before it. */
-export async function undoLatest(db: PGlite): Promise<void> {
+export async function undoLatest(db: Db): Promise<void> {
   await db.transaction(async (tx) => {
     if (await draftId(tx)) throw new Error("Finish or discard the open import first");
     const last = (await tx.query<{ id: string }>("select id from imports where status = 'approved' order by seq desc limit 1")).rows[0];
@@ -182,21 +181,21 @@ export async function undoLatest(db: PGlite): Promise<void> {
     await rebuild(tx);
   });
 }
-export async function discardDraft(db: PGlite): Promise<void> {
+export async function discardDraft(db: Db): Promise<void> {
   await db.query("update imports set status = 'discarded' where status = 'draft'");
 }
 
-export async function listImports(db: Db): Promise<ImportRow[]> {
+export async function listImports(db: Tx): Promise<ImportRow[]> {
   return (await db.query<ImportRow>("select i.id, status, approved_by, approved_at, created_at, (select count(*)::int from source_rows s where s.import_id = i.id) \"rows\" from imports i order by seq desc")).rows;
 }
-export async function listCompanies(db: Db): Promise<CompanyRow[]> {
+export async function listCompanies(db: Tx): Promise<CompanyRow[]> {
   return (await db.query<CompanyRow>(
     `select id, name, domain, coalesce(owner, '') owner, opted_out,
        coalesce((select array_agg(alias order by alias) from company_aliases a where a.company_id = c.id), '{}') aliases,
        (select count(*)::int from source_rows s where s.company_id = c.id) sources
      from companies c where active order by lower(name), id`)).rows;
 }
-export async function listContacts(db: Db): Promise<ContactRow[]> {
+export async function listContacts(db: Tx): Promise<ContactRow[]> {
   return (await db.query<ContactRow>(
     `select p.id, p.name, p.email, coalesce(p.role, '') "role", coalesce(p.owner, '') owner, p.consent, p.opted_out, p.on_hold, p.company_id, c.name company,
        (p.email is not null and p.consent = 'yes' and not p.opted_out and not p.on_hold and not coalesce(c.opted_out, false)) can_email

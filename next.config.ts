@@ -5,7 +5,7 @@ const config: NextConfig = {
   serverExternalPackages: ["@electric-sql/pglite"],
   experimental: { serverActions: { bodySizeLimit: "4mb" } },
   // Files read at run time, which a hosted build would otherwise leave out.
-  outputFileTracingIncludes: { "/*": ["./lib/schema.sql", "./data/samples/*.csv", "./node_modules/@electric-sql/pglite/dist/*.{wasm,data}"] },
+  outputFileTracingIncludes: { "/*": ["./lib/schema.sql", "./data/samples/*.csv"] },
   turbopack: { root: import.meta.dirname },
 };
 export default config;
